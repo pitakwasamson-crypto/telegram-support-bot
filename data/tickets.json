@@ -1,0 +1,50 @@
+{
+    "lastTicket": 18570878,
+    "tickets": {
+        "18570877": {
+            "id": 18570877,
+            "userId": 1300422086,
+            "name": "kehinde",
+            "username": "Owolabi250",
+            "status": "CLOSED",
+            "created": "2026-07-27T15:20:03.413Z",
+            "messages": [
+                {
+                    "from": "user",
+                    "text": "Hi",
+                    "date": "2026-07-27T15:20:03.425Z"
+                },
+                {
+                    "from": "user",
+                    "text": "Hi",
+                    "date": "2026-07-27T15:20:35.519Z"
+                },
+                {
+                    "from": "admin",
+                    "text": "kj",
+                    "date": "2026-07-27T15:20:41.698Z"
+                },
+                {
+                    "from": "user",
+                    "text": "C",
+                    "date": "2026-07-27T15:20:46.295Z"
+                }
+            ]
+        },
+        "18570878": {
+            "id": 18570878,
+            "userId": 1300422086,
+            "name": "kehinde",
+            "username": "Owolabi250",
+            "status": "OPEN",
+            "created": "2026-07-27T16:29:08.608Z",
+            "messages": [
+                {
+                    "from": "user",
+                    "text": "Hello",
+                    "date": "2026-07-27T16:29:13.067Z"
+                }
+            ]
+        }
+    }
+}
