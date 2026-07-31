@@ -5,23 +5,9 @@ const fs = require("fs");
 const TelegramBot = require("node-telegram-bot-api");
 const Bot = TelegramBot.default || TelegramBot;
 
-const bot1 = new Bot(process.env.BOT_TOKEN1, {
+const bot = new Bot(process.env.BOT_TOKEN, {
     polling: true,
 });
-
-const bot2 = new Bot(process.env.BOT_TOKEN2, {
-    polling: true,
-});
-
-
-async function sendFromBoth(chatId, text, options = {}) {
-    await Promise.all([
-        bot1.sendMessage(chatId, text, options),
-        bot2.sendMessage(chatId, text, options),
-    ]);
-}
-
-const bots = [bot1, bot2];
 
 console.log("Bot started");
 
@@ -40,8 +26,7 @@ const db = JSON.parse(
 // ======================
 // START COMMAND
 // ======================
-bots.forEach((bot) => {
-    bot.onText(/\/start/, (msg) => {
+bot.onText(/\/start/, (msg) => {
 
     let ticket = Object.values(db.tickets).find(
         t => t.userId === msg.chat.id && t.status === "OPEN"
@@ -75,13 +60,11 @@ Lodge your complaint below.
 🎫 Ticket ID: #${ticket.id}`
     );
 });
-    });
 
 // ======================
 // FORWARD USER MESSAGES
 // ======================
-bots.forEach((bot) => {
-    bot.on("message", async (msg) => {
+bot.on("message", async (msg) => {
 
     // Ignore group messages
     if (msg.chat.type !== "private") return;
@@ -156,7 +139,7 @@ Please keep this Ticket ID for future reference.`
     }
 
     // Forward to support group
-    await sendFromBoth(
+    await bot.sendMessage(
         process.env.GROUP_ID,
         `🎫 Ticket #${ticketId}
 
@@ -276,15 +259,13 @@ ${msg.text}`,
     }
 
 });
-    });
 
 // ======================
 // CALLBACKS
 // ======================
-bots.forEach((bot) => {
-    bot.on("callback_query", (query) => {
+bot.on("callback_query", (query) => {
 
-        const data = query.data;
+    const data = query.data;
 
     // Reply button
     if (data.startsWith("reply_")) {
@@ -350,14 +331,12 @@ Thank you for contacting support.`
     }
 
 });
-    });
 
 
 // ======================
 // ADMIN REPLY
 // ======================
-bots.forEach((bot) => {
-    bot.on("message", (msg) => {
+bot.on("message", (msg) => {
 
     // Only messages from support group
     if (msg.chat.id.toString() !== process.env.GROUP_ID) return;
@@ -438,4 +417,6 @@ saveDB();
     );
 
 });
-    });
+
+
+
